@@ -1,0 +1,18 @@
+<!-- Example APIM inbound policy for the Person API -->
+<policies>
+  <inbound>
+    <base />
+    <!-- Public route: /api/v1/people/{name} -->
+    <!-- Backend route (Function App): /person/{name} -->
+    <rewrite-uri template="/person/@(context.Request.MatchedParameters["name"])" />
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>
